@@ -2,23 +2,23 @@
 <style>.n{font:700 26px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#fff}.d{font:16px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#8b949e}.i{font:13px ui-monospace,Menlo,Consolas,monospace;fill:#6e7681}.l{font:14px ui-monospace,Menlo,Consolas,monospace;fill:#8b949e}.s{font:14px ui-monospace,Menlo,Consolas,monospace;fill:#c9d1d9}</style>
 <rect width="1008" height="335" fill="#0d1117"/>
 <text class="i" x="70" y="42">01</text>
-<text class="n" x="104" y="48">vitest</text>
-<text class="d" x="104" y="80">Next generation testing framework powered by Vite</text>
-<circle cx="779" cy="39" r="5" fill="#3178c6"/>
-<text class="l" x="792" y="44">TypeScript</text>
-<text class="s" x="889" y="80">★ 17,542</text>
+<text class="n" x="104" y="48">Aeterna-AI-Interior-Designer</text>
+<text class="d" x="104" y="80">AI Interior Designer is a full-stack AI SaaS prototype that transforms</text>
+<circle cx="779" cy="39" r="5" fill="#f1e05a"/>
+<text class="l" x="792" y="44">JavaScript</text>
+<text class="s" x="889" y="80">★ 3</text>
 <line x1="76" y1="113" x2="945" y2="113" stroke="#1c2430"/>
 <text class="i" x="70" y="149">02</text>
-<text class="n" x="104" y="155">slidev</text>
-<text class="d" x="104" y="187">Presentation Slides for Developers</text>
+<text class="n" x="104" y="155">AI-Powered-Real-Estate-Platform-for-Karachi</text>
+<text class="d" x="104" y="187"></text>
 <circle cx="779" cy="146" r="5" fill="#3178c6"/>
 <text class="l" x="792" y="151">TypeScript</text>
-<text class="s" x="889" y="187">★ 49,669</text>
+<text class="s" x="889" y="187">★ 0</text>
 <line x1="76" y1="220" x2="945" y2="220" stroke="#1c2430"/>
 <text class="i" x="70" y="256">03</text>
-<text class="n" x="104" y="262">unocss</text>
-<text class="d" x="104" y="294">The instant on-demand atomic CSS engine</text>
-<circle cx="779" cy="253" r="5" fill="#3178c6"/>
-<text class="l" x="792" y="258">TypeScript</text>
-<text class="s" x="889" y="294">★ 18,994</text>
+<text class="n" x="104" y="262">spin-draft</text>
+<text class="d" x="104" y="294">Online multiplayer spin draft game</text>
+<circle cx="779" cy="253" r="5" fill="#f1e05a"/>
+<text class="l" x="792" y="258">JavaScript</text>
+<text class="s" x="889" y="294">★ 0</text>
 </svg>
