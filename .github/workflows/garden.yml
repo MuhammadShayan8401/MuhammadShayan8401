@@ -1,0 +1,53 @@
+name: Update living garden
+
+on:
+  schedule:
+    - cron: "0 */3 * * *"   # refresh weather, sun/moon and commits every 3 hours
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [generate.py, render.py]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install tools
+        run: |
+          pip install playwright
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: Draw the garden
+        env:
+          # Optional: add a PAT secret named GH_PAT (scopes: read:user, repo) to count private contributions too.
+          GITHUB_TOKEN: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
+          GH_USER: MuhammadShayan8401
+          CITY: "Karachi, Pakistan"
+          LAT: "24.8607"
+          LON: "67.0011"
+          TZ_NAME: "Asia/Karachi"
+          OUT_DIR: build
+        run: python generate.py
+
+      - name: Render GIF and PNGs
+        env:
+          SRC_DIR: build
+          OUT_DIR: assets
+        run: python render.py
+
+      - name: Commit
+        run: |
+          git config user.name "garden-bot"
+          git config user.email "garden-bot@users.noreply.github.com"
+          git add assets
+          git diff --cached --quiet || git commit -m "chore: refresh garden"
+          git push
