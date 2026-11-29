@@ -1,19 +1,30 @@
- <div align="center">
+<div align="center">
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,50:6c8fff,100:a78bfa&height=200&section=header&text=Hi%2C%20I'm%20Shayan&fontSize=50&fontColor=ffffff&animation=fadeIn&fontAlignY=38" />
+<img src="assets/scene.svg" alt="Living scene: sky over Karachi, garden grown from contributions" width="778" />
 
-<a href="https://git.io/typing-svg">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=6C8FFF&center=true&vCenter=true&width=650&lines=Machine+Learning+%26+AI+Engineer;Computer+Vision+Engineer;Building+Intelligent+Systems;Open+Source+Contributor;Open+to+Collaborate+%F0%9F%A4%9D" alt="Typing SVG" />
-</a>
+<h3 align="left">Muhammad Shayan Ahmed</h3>
 
-<p><i>Software Engineering Student (SSUET '27) &bull; Turning AI Research into Real-World Products</i></p>
+<p align="left">
+Machine Learning & AI engineer in the making. The sky above is the sky over Karachi right now. The garden grows with my contributions: one plant a week, taller when I ship more.
+</p>
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-%23000000.svg?style=for-the-badge&logo=vercel&logoColor=white)](https://shayan-portfolio-eight.vercel.app/)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/muhammad-shayan-ahmed8401/)
-[![Gmail](https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:m.shayan.8401@gmail.com)
-[![Hugging Face](https://img.shields.io/badge/Hugging%20Face-%23FFD21E.svg?style=for-the-badge&logo=huggingface&logoColor=black)](https://huggingface.co/mshayan8401)
+<p align="left">
+<a href="https://github.com/MuhammadShayan8401">GitHub</a> ·
+<a href="https://shayan-portfolio-eight.vercel.app/">Website</a> ·
+<a href="https://www.linkedin.com/in/muhammad-shayan-ahmed8401/">LinkedIn</a> ·
+<a href="https://huggingface.co/mshayan8401">Hugging Face</a> ·
+<a href="mailto:m.shayan.8401@gmail.com">Email</a>
+</p>
+
+<img src="assets/top-repos.svg" alt="Top repositories" width="100%" />
+
+<img src="assets/garden-beds.svg" alt="Garden beds: languages" width="100%" />
+
+<img src="assets/growing-season.svg" alt="Growing season: 26 weeks of contributions" width="100%" />
 
 </div>
+
+---
 
 ## ~/ whoami
 
@@ -33,22 +44,16 @@ class Shayan:
 
 shayan = Shayan()
 ```
+
 ## ~/ toolbox
 
 <div align="center">
   <img src="https://skillicons.dev/icons?i=python,java,js,pytorch,tensorflow,sklearn,opencv,react,tailwind,html,threejs,flask,django,nodejs,mongodb,mysql,postgres,git,github,docker,linux,vscode,postman,figma,vercel" />
 </div>
 
-## ~/ the numbers
+---
 
 <div align="center">
-
-<img src="https://github-readme-streak-stats.herokuapp.com?user=MuhammadShayan8401&theme=tokyonight&hide_border=true&border_radius=8" height="150" />
-
-</div>
-
-<div align="center">
-  <hr width="30%">
   <strong>نہیں نگاہ میں منزل تو جستجو ہی سہی</strong>
   <br><br>
   <sub>— فیض احمد فیض</sub>
