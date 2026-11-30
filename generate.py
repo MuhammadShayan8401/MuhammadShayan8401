@@ -175,7 +175,7 @@ def hemi(v, pos, neg):
     return f"{abs(v):.4f}° {pos if v >= 0 else neg}"
 
 
-def write_readme(profile):
+def write_readme(profile, repos=()):
     # Images live on the `output` branch (set ASSET_BASE to its raw URL). The README text only changes when your
     # profile changes, so the workflow does not add a commit to your main branch on every refresh.
     base = ASSET_BASE.rstrip("/")
@@ -195,6 +195,7 @@ def write_readme(profile):
         "The garden grows with my contributions: one plant a week, taller when I ship more.\n\n"
         + " · ".join(links) + "\n\n"
         + f'<a href="https://github.com/{USER}?tab=repositories"><img src="{base}/top-repos.png{bust}" alt="Top repositories" width="100%" /></a>\n\n'
+        + (" · ".join(f"[{n}]({u})" for (n, _d, _l, _s, u) in repos) + "\n\n" if repos else "")
         + f'<a href="https://github.com/{USER}?tab=repositories"><img src="{base}/garden-beds.gif{bust}" alt="Garden beds: languages" width="100%" /></a>\n\n'
         + f'<img src="{base}/growing-season.gif{bust}" alt="Growing season: 26 weeks of contributions" width="100%" />\n')
     with open(README_PATH, "w", encoding="utf-8") as f:
@@ -464,7 +465,7 @@ def repos_page(repos):
     tpl = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "top-repos.template.html"), encoding="utf-8").read()
     if os.environ.get("STATIC_REPOS"):
         return tpl
-    data = [{"name": n, "desc": d, "lang": l or "", "stars": s} for (n, d, l, s, _u) in repos]
+    data = [{"name": n, "desc": d, "lang": l or "", "stars": s, "url": u} for (n, d, l, s, u) in repos]
     tpl = re.sub(r"/\*GEN:REPOS\*/.*?/\*END\*/", lambda m: json.dumps(data, ensure_ascii=False), tpl, flags=re.S)
     tpl = re.sub(r"/\*GEN:COLORS\*/.*?/\*END\*/", lambda m: json.dumps(LANG_COLORS), tpl, flags=re.S)
     return tpl
@@ -555,7 +556,7 @@ def main():
     for name, svg in files.items():
         with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
             f.write(svg)
-    write_readme(profile)
+    write_readme(profile, repos)
     print("wrote", ", ".join(files), "+", README_PATH)
 
 
