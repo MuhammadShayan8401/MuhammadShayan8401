@@ -6,10 +6,14 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [generate.py, render.py]
+    paths: [generate.py, render.py, .github/workflows/garden.yml]
 
 permissions:
   contents: write
+
+concurrency:
+  group: garden
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -33,20 +37,36 @@ jobs:
           GH_USER: ${{ github.repository_owner }}
           OUT_DIR: build
           README_PATH: README.md
+          # The images are stored on a separate `output` branch so your main branch never grows.
+          ASSET_BASE: https://raw.githubusercontent.com/${{ github.repository }}/output
+          # Projects shown first in the repo list, in this order. Names match loosely against your repos
+          # ("aeterna" finds Aeterna-AI-Interior-Designer). Edit this line any time to change the list.
+          FEATURED: "Aeterna, Aashiana, PasZel, SellAI, TravelEase"
+          TOP_REPOS: "4"
           # Optional: uncomment to force a place instead of your GitHub profile location.
           # LOCATION: "Karachi, Pakistan"
         run: python generate.py
 
-      - name: Render GIF and PNGs
+      - name: Render the animated scene
         env:
           SRC_DIR: build
           OUT_DIR: assets
         run: python render.py
 
-      - name: Commit
+      - name: Commit README (only when your profile text changed)
         run: |
           git config user.name "garden-bot"
           git config user.email "garden-bot@users.noreply.github.com"
-          git add assets README.md
-          git diff --cached --quiet || git commit -m "chore: refresh garden"
-          git push
+          git add README.md
+          git diff --cached --quiet || (git commit -m "chore: update profile text" && git push)
+
+      - name: Publish the scene to the output branch (history is replaced, so no bloat)
+        run: |
+          rm -rf /tmp/pub && mkdir /tmp/pub && cp assets/* /tmp/pub/
+          cd /tmp/pub
+          git init -q -b output
+          git config user.name "garden-bot"
+          git config user.email "garden-bot@users.noreply.github.com"
+          git add -A
+          git commit -q -m "garden images $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" output
