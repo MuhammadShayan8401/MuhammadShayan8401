@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Turns the SVGs made by generate.py into what GitHub shows:
+"""Turns the SVGs/HTML made by generate.py into what GitHub shows:
    scene.gif, garden-beds.gif, growing-season.gif (animated, corners kept transparent) + top-repos.png
 
 Needs: Google Chrome (preinstalled on GitHub's ubuntu runners), `pip install playwright`, and ffmpeg.
@@ -57,12 +57,13 @@ def main():
         kw = {"executable_path": CHROME} if CHROME else {"channel": "chrome"}
         browser = p.chromium.launch(args=["--no-sandbox"], **kw)
 
-        # repo list: static PNG with transparent rounded corners
-        path = os.path.abspath(f"{SRC}/top-repos.svg")
-        w, h = size_of(path)
-        pg = browser.new_page(viewport={"width": w, "height": h}, device_scale_factor=2 * TARGET_W / w)  # same 880px-wide layout as the GIFs, at 2x
+        # repo list: the HTML card is screenshotted to a PNG with transparent rounded corners
+        path = os.path.abspath(f"{SRC}/top-repos.html")
+        pg = browser.new_page(viewport={"width": 1008, "height": 900}, device_scale_factor=2 * TARGET_W / 1008)
         pg.goto("file://" + path)
-        pg.screenshot(path=f"{OUT}/top-repos.png", omit_background=True)
+        pg.add_style_tag(content="html,body{background:transparent!important;padding:0!important}")
+        pg.wait_for_selector("#card .row")
+        pg.locator("#card").screenshot(path=f"{OUT}/top-repos.png", omit_background=True)
         pg.close()
 
         for name in SETTINGS:
