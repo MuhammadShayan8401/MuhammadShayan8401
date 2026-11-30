@@ -17,9 +17,11 @@ CHROME = os.environ.get("CHROME_PATH")
 CARD_SCALE = float(os.environ.get("CARD_SCALE", "1"))
 os.makedirs(OUT, exist_ok=True)
 
-# name -> (pixel scale, loop seconds, fps, palette colours, dither)
+# Every image is output at the SAME width so they all shrink by the same factor on small screens.
+TARGET_W = 880
+# name -> (pixel scale, loop seconds, fps, palette colours, dither); scale None = fit TARGET_W * CARD_SCALE
 SETTINGS = {
-    "scene":          (1,          16, 8,  128, "dither=bayer:bayer_scale=5"),
+    "scene":          (None,       16, 8,  128, "dither=bayer:bayer_scale=5"),
     "garden-beds":    (CARD_SCALE, 4,  12, 128, "dither=none"),
     "growing-season": (CARD_SCALE, 4,  12, 128, "dither=none"),
 }
@@ -34,6 +36,8 @@ def animated_gif(browser, name):
     scale, loop, fps, colors, dither = SETTINGS[name]
     path = os.path.abspath(f"{SRC}/{name}.svg")
     w, h = size_of(path)
+    if scale is None:
+        scale = TARGET_W / w
     pg = browser.new_page(viewport={"width": w, "height": h}, device_scale_factor=scale)
     pg.goto("file://" + path)
     tmp = tempfile.mkdtemp()
@@ -56,7 +60,7 @@ def main():
         # repo list: static PNG with transparent rounded corners
         path = os.path.abspath(f"{SRC}/top-repos.svg")
         w, h = size_of(path)
-        pg = browser.new_page(viewport={"width": w, "height": h}, device_scale_factor=2)
+        pg = browser.new_page(viewport={"width": w, "height": h}, device_scale_factor=2 * TARGET_W / w)  # same 880px-wide layout as the GIFs, at 2x
         pg.goto("file://" + path)
         pg.screenshot(path=f"{OUT}/top-repos.png", omit_background=True)
         pg.close()
