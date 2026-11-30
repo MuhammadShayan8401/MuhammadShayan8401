@@ -2,7 +2,7 @@ name: Update living garden
 
 on:
   schedule:
-    - cron: "0 */3 * * *"   # re-reads your profile + weather every 3 hours
+    - cron: "5 * * * *"   # every hour: re-reads your profile, contributions, languages, repos and weather
   workflow_dispatch:
   push:
     branches: [main]
@@ -47,7 +47,7 @@ jobs:
           # LOCATION: "Karachi, Pakistan"
         run: python generate.py
 
-      - name: Render the animated scene
+      - name: Render the animated GIFs and the repo list
         env:
           SRC_DIR: build
           OUT_DIR: assets
@@ -60,7 +60,7 @@ jobs:
           git add README.md
           git diff --cached --quiet || (git commit -m "chore: update profile text" && git push)
 
-      - name: Publish the scene to the output branch (history is replaced, so no bloat)
+      - name: Publish the images to the output branch (history is replaced, so no bloat)
         run: |
           rm -rf /tmp/pub && mkdir /tmp/pub && cp assets/* /tmp/pub/
           cd /tmp/pub
