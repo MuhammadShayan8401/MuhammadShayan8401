@@ -459,28 +459,15 @@ def scene(weeks, total):
 
 
 # ----------------------------------------------------------------- top repos
-def repos_card(repos):
-    W, row = 1008, 107
-    p = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{row*len(repos)+14}" viewBox="0 0 {W} {row*len(repos)+14}">',
-         '<style>.n{font:700 30px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#fff}'
-         '.d{font:19px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#8b949e}'
-         '.i{font:15px ui-monospace,Menlo,Consolas,monospace;fill:#6e7681}'
-         '.l{font:17px ui-monospace,Menlo,Consolas,monospace;fill:#8b949e}'
-         '.s{font:17px ui-monospace,Menlo,Consolas,monospace;fill:#c9d1d9}</style>',
-         f'<rect width="{W}" height="{row*len(repos)+14}" rx="16" fill="#0d1117"/>']
-    for i, (name, desc, lang, stars, _url) in enumerate(repos):
-        y = 12 + i * row
-        p.append(f'<text class="i" x="70" y="{y+30}">{i+1:02d}</text>')
-        p.append(f'<text class="n" x="104" y="{y+36}">{escape(name)}</text>')
-        p.append(f'<text class="d" x="104" y="{y+68}">{escape(desc if len(desc) <= 64 else desc[:63].rstrip() + "…")}</text>')
-        if lang:
-            p.append(f'<circle cx="779" cy="{y+27}" r="5" fill="{LANG_COLORS.get(lang, "#8b949e")}"/>')
-            p.append(f'<text class="l" x="792" y="{y+32}">{escape(lang)}</text>')
-        p.append(f'<text class="s" x="889" y="{y+68}">★ {stars:,}</text>')
-        if i < len(repos) - 1:
-            p.append(f'<line x1="76" y1="{y+row-6}" x2="945" y2="{y+row-6}" stroke="#1c2430"/>')
-    p.append('</svg>')
-    return "\n".join(p)
+def repos_page(repos):
+    """Fills top-repos.template.html (edit that file to change the look) with your live repos."""
+    tpl = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "top-repos.template.html"), encoding="utf-8").read()
+    if os.environ.get("STATIC_REPOS"):
+        return tpl
+    data = [{"name": n, "desc": d, "lang": l or "", "stars": s} for (n, d, l, s, _u) in repos]
+    tpl = re.sub(r"/\*GEN:REPOS\*/.*?/\*END\*/", lambda m: json.dumps(data, ensure_ascii=False), tpl, flags=re.S)
+    tpl = re.sub(r"/\*GEN:COLORS\*/.*?/\*END\*/", lambda m: json.dumps(LANG_COLORS), tpl, flags=re.S)
+    return tpl
 
 
 # ----------------------------------------------------------------- shared card chrome
@@ -563,7 +550,7 @@ def growing_season(weeks):
 def main():
     weeks, total, langs, repos, profile = get_github()
     apply_place(LOCATION or profile.get("location"))
-    files = {"scene.svg": scene(weeks, total), "top-repos.svg": repos_card(repos),
+    files = {"scene.svg": scene(weeks, total), "top-repos.html": repos_page(repos),
              "garden-beds.svg": garden_beds(langs), "growing-season.svg": growing_season(weeks)}
     for name, svg in files.items():
         with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
