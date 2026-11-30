@@ -446,14 +446,16 @@ def scene(weeks, total):
         a(f'<rect y="170" width="{W}" height="150" fill="#fff" opacity=".16">'
           '<animate attributeName="opacity" values=".1;.22;.1" dur="8s" repeatCount="indefinite"/></rect>')
 
-    # text
+    # text (sizes chosen so it stays readable when the image is scaled down on a phone)
     tm = now.strftime("%I:%M %p").lstrip("0")
-    bits = [CITY.upper(), f"{temp}°C" if temp is not None else "", label, tm]
+    bits = [CITY.upper(), f"{temp}°C" if temp is not None else "", label]
     head = " · ".join(b for b in bits if b)
-    a(f'<text x="24" y="35" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" font-weight="700" letter-spacing="1.2" fill="#fff">{escape(head)}</text>')
-    a(f'<text x="754" y="357" text-anchor="end" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" font-weight="700" fill="#fff">'
-      f'each plant is a week of contributions · {total:,} this year</text>')
-    a(f'<text x="24" y="357" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="#fff" opacity=".7">@{escape(USER)}</text>')
+    mono = 'font-family="ui-monospace,Menlo,Consolas,monospace"'
+    a(f'<text x="24" y="38" {mono} font-size="17" font-weight="700" letter-spacing="1" fill="#fff">{escape(head)}</text>')
+    a(f'<text x="{W-24}" y="40" text-anchor="end" {mono} font-size="24" font-weight="800" fill="#fff">{escape(tm)}</text>')
+    a(f'<text x="{W-24}" y="{H-14}" text-anchor="end" {mono} font-size="14" font-weight="700" fill="#fff">'
+      f'{total:,} contributions this year</text>')
+    a(f'<text x="24" y="{H-14}" {mono} font-size="14" fill="#fff" opacity=".75">@{escape(USER)}</text>')
     a('</g></svg>')
     return "\n".join(p)
 
@@ -462,17 +464,17 @@ def scene(weeks, total):
 def repos_card(repos):
     W, row = 1008, 107
     p = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{row*len(repos)+14}" viewBox="0 0 {W} {row*len(repos)+14}">',
-         '<style>.n{font:700 26px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#fff}'
-         '.d{font:16px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#8b949e}'
-         '.i{font:13px ui-monospace,Menlo,Consolas,monospace;fill:#6e7681}'
-         '.l{font:14px ui-monospace,Menlo,Consolas,monospace;fill:#8b949e}'
-         '.s{font:14px ui-monospace,Menlo,Consolas,monospace;fill:#c9d1d9}</style>',
+         '<style>.n{font:700 30px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#fff}'
+         '.d{font:19px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#8b949e}'
+         '.i{font:15px ui-monospace,Menlo,Consolas,monospace;fill:#6e7681}'
+         '.l{font:17px ui-monospace,Menlo,Consolas,monospace;fill:#8b949e}'
+         '.s{font:17px ui-monospace,Menlo,Consolas,monospace;fill:#c9d1d9}</style>',
          f'<rect width="{W}" height="{row*len(repos)+14}" rx="16" fill="#0d1117"/>']
     for i, (name, desc, lang, stars, _url) in enumerate(repos):
         y = 12 + i * row
         p.append(f'<text class="i" x="70" y="{y+30}">{i+1:02d}</text>')
         p.append(f'<text class="n" x="104" y="{y+36}">{escape(name)}</text>')
-        p.append(f'<text class="d" x="104" y="{y+68}">{escape(desc if len(desc) <= 72 else desc[:71].rstrip() + "…")}</text>')
+        p.append(f'<text class="d" x="104" y="{y+68}">{escape(desc if len(desc) <= 64 else desc[:63].rstrip() + "…")}</text>')
         if lang:
             p.append(f'<circle cx="779" cy="{y+27}" r="5" fill="{LANG_COLORS.get(lang, "#8b949e")}"/>')
             p.append(f'<text class="l" x="792" y="{y+32}">{escape(lang)}</text>')
@@ -500,11 +502,11 @@ def card_open(W, H, gid):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">'
             f'<defs><clipPath id="c{gid}"><rect width="{W}" height="{H}" rx="24"/></clipPath>'
             f'<linearGradient id="g{gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e2d4a"/><stop offset="1" stop-color="#25472b"/></linearGradient></defs>'
-            f'<style>.t{{font:700 14px ui-monospace,Menlo,Consolas,monospace;letter-spacing:1.5px;fill:#7ec26a}}'
-            f'.b{{font:700 17px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#fff}}'
-            f'.p{{font:600 15px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#a8d5a0}}'
-            f'.k{{font:12px ui-monospace,Menlo,Consolas,monospace;letter-spacing:1px;fill:#a8c8a0}}'
-            f'.v{{font:700 28px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#fff}}</style>'
+            f'<style>.t{{font:700 17px ui-monospace,Menlo,Consolas,monospace;letter-spacing:1.5px;fill:#7ec26a}}'
+            f'.b{{font:700 20px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#fff}}'
+            f'.p{{font:600 18px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#a8d5a0}}'
+            f'.k{{font:14px ui-monospace,Menlo,Consolas,monospace;letter-spacing:1px;fill:#a8c8a0}}'
+            f'.v{{font:700 32px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#fff}}</style>'
             f'<g clip-path="url(#c{gid})"><rect width="{W}" height="{H}" fill="url(#g{gid})"/>')
 
 
@@ -518,7 +520,7 @@ def garden_beds(langs):
         ab = LANG_ABBR.get(name, name[:2])
         dark = name in ("JavaScript",)
         p.append(f'<rect x="35" y="{y-12}" width="24" height="24" rx="4" fill="{col}"/>')
-        p.append(f'<text x="47" y="{y+5}" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="800" fill="{"#111" if dark else "#fff"}">{escape(ab)}</text>')
+        p.append(f'<text x="47" y="{y+5}" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="800" fill="{"#111" if dark else "#fff"}">{escape(ab)}</text>')
         p.append(f'<text class="b" x="68" y="{y+6}">{escape(name)}</text>')
         p.append(f'<rect x="230" y="{y-9}" width="540" height="18" rx="9" fill="#3f5240"/>')
         p.append(f'<rect x="230" y="{y-9}" width="{max(540*pct/100*(100/max(langs[0][1],1)),14):.0f}" height="18" rx="9" fill="{col}"/>')
