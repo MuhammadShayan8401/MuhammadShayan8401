@@ -45,6 +45,9 @@
     overflow: hidden;
   }
   .row { position: absolute; left: 0; right: 0; height: calc(var(--row-height) * var(--u)); }
+  .row { display: block; color: inherit; text-decoration: none; cursor: pointer; }
+  .row:hover .name { text-decoration: underline; }
+  .row:focus-visible { outline: 2px solid #58a6ff; outline-offset: -2px; }
   .row > * { position: absolute; white-space: nowrap; margin: 0; line-height: 1; }
 
   .idx   { left: calc(70 * var(--u));  top: calc(19 * var(--u)); font: calc(var(--index-size) * var(--u)) var(--mono); color: var(--index); }
@@ -64,10 +67,10 @@
      generate.py replaces the list between GEN:REPOS and END with your live GitHub repos on every run.
      To pin your own list instead, run generate.py with env STATIC_REPOS=1. */
   const REPOS = /*GEN:REPOS*/[
-    { name: "Aeterna-AI-Interior-Designer", desc: "AI Interior Designer is a full-stack AI SaaS prototype that transforms room photos into redesigned interiors.", lang: "JavaScript",       stars: 3 },
-    { name: "PasZel",                       desc: "An evidence-backed, evolving picture of a disaster, not just a single summary.",                                lang: "Python",           stars: 0 },
-    { name: "flyrank-ml-internship",        desc: "FlyRank ML Engineering Internship Projects and Assignments",                                                    lang: "Jupyter Notebook", stars: 0 },
-    { name: "shayan-portfolio",             desc: "Personal developer portfolio built with Next.js showcasing projects and skills.",                               lang: "JavaScript",       stars: 0 },
+    { name: "Aeterna-AI-Interior-Designer", url: "https://github.com/MuhammadShayan8401/Aeterna-AI-Interior-Designer", desc: "AI Interior Designer is a full-stack AI SaaS prototype that transforms room photos into redesigned interiors.", lang: "JavaScript",       stars: 3 },
+    { name: "PasZel", url: "https://github.com/MuhammadShayan8401/PasZel",                       desc: "An evidence-backed, evolving picture of a disaster, not just a single summary.",                                lang: "Python",           stars: 0 },
+    { name: "flyrank-ml-internship", url: "https://github.com/MuhammadShayan8401/flyrank-ml-internship",        desc: "FlyRank ML Engineering Internship Projects and Assignments",                                                    lang: "Jupyter Notebook", stars: 0 },
+    { name: "shayan-portfolio", url: "https://github.com/MuhammadShayan8401/shayan-portfolio",             desc: "Personal developer portfolio built with Next.js showcasing projects and skills.",                               lang: "JavaScript",       stars: 0 },
   ]/*END*/;
 
   const LANG_COLORS = Object.assign({
@@ -82,14 +85,14 @@
 
   card.innerHTML = REPOS.map((r, i) => {
     const d = r.desc.length <= MAX_DESC ? r.desc : r.desc.slice(0, MAX_DESC - 1).trimEnd() + "…";
-    return `<div class="row" style="top: calc((12 + ${i} * var(--row-height)) * var(--u))">
+    return `<a class="row" href="${esc(r.url || "#")}" target="_blank" rel="noopener" style="top: calc((12 + ${i} * var(--row-height)) * var(--u))">
       <span class="idx">${String(i + 1).padStart(2, "0")}</span>
       <span class="name">${esc(r.name)}</span>
       <span class="desc">${esc(d)}</span>
       ${r.lang ? `<span class="dot" style="background:${LANG_COLORS[r.lang] || "#8b949e"}"></span><span class="lang">${esc(r.lang)}</span>` : ""}
       <span class="stars">★ ${Number(r.stars).toLocaleString("en-US")}</span>
       ${i < REPOS.length - 1 ? '<span class="rule"></span>' : ""}
-    </div>`;
+    </a>`;
   }).join("");
 </script>
 </body>
