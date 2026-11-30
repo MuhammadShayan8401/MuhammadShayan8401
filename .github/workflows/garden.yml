@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [generate.py, render.py, .github/workflows/garden.yml]
+    paths: [generate.py, render.py, top-repos.template.html, .github/workflows/garden.yml]
 
 permissions:
   contents: write
