@@ -447,12 +447,10 @@ def scene(weeks, total):
           '<animate attributeName="opacity" values=".1;.22;.1" dur="8s" repeatCount="indefinite"/></rect>')
 
     # text (sizes chosen so it stays readable when the image is scaled down on a phone)
-    tm = now.strftime("%I:%M %p").lstrip("0")
     bits = [CITY.upper(), f"{temp}°C" if temp is not None else "", label]
     head = " · ".join(b for b in bits if b)
     mono = 'font-family="ui-monospace,Menlo,Consolas,monospace"'
     a(f'<text x="24" y="38" {mono} font-size="17" font-weight="700" letter-spacing="1" fill="#fff">{escape(head)}</text>')
-    a(f'<text x="{W-24}" y="40" text-anchor="end" {mono} font-size="24" font-weight="800" fill="#fff">{escape(tm)}</text>')
     a(f'<text x="{W-24}" y="{H-14}" text-anchor="end" {mono} font-size="14" font-weight="700" fill="#fff">'
       f'{total:,} contributions this year</text>')
     a(f'<text x="24" y="{H-14}" {mono} font-size="14" fill="#fff" opacity=".75">@{escape(USER)}</text>')
