@@ -41,7 +41,7 @@ jobs:
           ASSET_BASE: https://raw.githubusercontent.com/${{ github.repository }}/output
           # Projects shown first in the repo list, in this order. Names match loosely against your repos
           # ("aeterna" finds Aeterna-AI-Interior-Designer). Edit this line any time to change the list.
-          FEATURED: "Aeterna, Aashiana, PasZel, SellAI, TravelEase"
+          FEATURED: "Aeterna, PasZel, flyrank, shayan-portfolio"
           TOP_REPOS: "4"
           # Optional: uncomment to force a place instead of your GitHub profile location.
           # LOCATION: "Karachi, Pakistan"
