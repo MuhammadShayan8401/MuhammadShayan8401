@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Top repositories</title>
+<style>
+  /* ---------- EDIT HERE: colours, fonts, sizes ---------- */
+  :root {
+    --page:   #05070a;      /* page behind the card */
+    --card:   #0d1117;      /* card background */
+    --border: #30363d;      /* card outline */
+    --line:   #1c2430;      /* divider between rows */
+    --name:   #ffffff;      /* repo name */
+    --desc:   #8b949e;      /* description */
+    --index:  #6e7681;      /* 01 02 03 04 */
+    --lang:   #8b949e;      /* language label */
+    --stars:  #c9d1d9;      /* star count */
+
+    --sans: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, Menlo, Consolas, monospace;
+
+    --name-size: 26;  --desc-size: 16;  --index-size: 13;  --meta-size: 14;   /* design pixels */
+    --row-height: 107;                                                        /* design pixels */
+  }
+
+  /* Everything is measured in "design pixels" on a 1008px-wide card and scales with the card width,
+     so the whole thing shrinks together on phones. */
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--page);
+    padding: 24px 12px;
+    padding-top: max(24px, env(safe-area-inset-top, 0px));
+    padding-bottom: max(24px, env(safe-area-inset-bottom, 0px));
+  }
+  .wrap { max-width: 1008px; margin: 0 auto; container-type: inline-size; }
+  .card {
+    --u: calc(100cqw / 1008);
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: calc(16 * var(--u));
+    height: calc((var(--row-height) * var(--rows) + 14) * var(--u));
+    overflow: hidden;
+  }
+  .row { position: absolute; left: 0; right: 0; height: calc(var(--row-height) * var(--u)); }
+  .row > * { position: absolute; white-space: nowrap; margin: 0; line-height: 1; }
+
+  .idx   { left: calc(70 * var(--u));  top: calc(19 * var(--u)); font: calc(var(--index-size) * var(--u)) var(--mono); color: var(--index); }
+  .name  { left: calc(104 * var(--u)); top: calc(14 * var(--u)); font: 700 calc(var(--name-size) * var(--u)) var(--sans); color: var(--name); }
+  .desc  { left: calc(104 * var(--u)); top: calc(54 * var(--u)); font: calc(var(--desc-size) * var(--u)) var(--sans); color: var(--desc); }
+  .dot   { left: calc(774 * var(--u)); top: calc(17 * var(--u)); width: calc(10 * var(--u)); height: calc(10 * var(--u)); border-radius: 50%; }
+  .lang  { left: calc(792 * var(--u)); top: calc(19 * var(--u)); font: calc(var(--meta-size) * var(--u)) var(--mono); color: var(--lang); }
+  .stars { left: calc(889 * var(--u)); top: calc(55 * var(--u)); font: calc(var(--meta-size) * var(--u)) var(--mono); color: var(--stars); }
+  .rule  { left: calc(76 * var(--u)); width: calc(869 * var(--u)); top: calc(100 * var(--u)); height: 1px; background: var(--line); }
+</style>
+</head>
+<body>
+  <div class="wrap"><div class="card" id="card"></div></div>
+
+<script>
+  /* ---------- EDIT HERE: your repositories ----------
+     generate.py replaces the list between GEN:REPOS and END with your live GitHub repos on every run.
+     To pin your own list instead, run generate.py with env STATIC_REPOS=1. */
+  const REPOS = /*GEN:REPOS*/[
+    { name: "Aeterna-AI-Interior-Designer", desc: "AI Interior Designer is a full-stack AI SaaS prototype that transforms room photos into redesigned interiors.", lang: "JavaScript",       stars: 3 },
+    { name: "PasZel",                       desc: "An evidence-backed, evolving picture of a disaster, not just a single summary.",                                lang: "Python",           stars: 0 },
+    { name: "flyrank-ml-internship",        desc: "FlyRank ML Engineering Internship Projects and Assignments",                                                    lang: "Jupyter Notebook", stars: 0 },
+    { name: "shayan-portfolio",             desc: "Personal developer portfolio built with Next.js showcasing projects and skills.",                               lang: "JavaScript",       stars: 0 },
+  ]/*END*/;
+
+  const LANG_COLORS = Object.assign({
+    JavaScript: "#f1e05a", Python: "#3572a5", "Jupyter Notebook": "#da5b0b", TypeScript: "#3178c6",
+    HTML: "#e34c26", CSS: "#563d7c", Java: "#b07219", "C++": "#f34b7d", C: "#555555", Go: "#00add8",
+  }, /*GEN:COLORS*/{}/*END*/);
+  const MAX_DESC = 64;  // longer descriptions are cut with …
+
+  const card = document.getElementById("card");
+  card.style.setProperty("--rows", REPOS.length);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  card.innerHTML = REPOS.map((r, i) => {
+    const d = r.desc.length <= MAX_DESC ? r.desc : r.desc.slice(0, MAX_DESC - 1).trimEnd() + "…";
+    return `<div class="row" style="top: calc((12 + ${i} * var(--row-height)) * var(--u))">
+      <span class="idx">${String(i + 1).padStart(2, "0")}</span>
+      <span class="name">${esc(r.name)}</span>
+      <span class="desc">${esc(d)}</span>
+      ${r.lang ? `<span class="dot" style="background:${LANG_COLORS[r.lang] || "#8b949e"}"></span><span class="lang">${esc(r.lang)}</span>` : ""}
+      <span class="stars">★ ${Number(r.stars).toLocaleString("en-US")}</span>
+      ${i < REPOS.length - 1 ? '<span class="rule"></span>' : ""}
+    </div>`;
+  }).join("");
+</script>
+</body>
+</html>
