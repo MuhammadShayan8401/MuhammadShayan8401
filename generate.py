@@ -195,7 +195,6 @@ def write_readme(profile, repos=()):
         "The garden grows with my contributions: one plant a week, taller when I ship more.\n\n"
         + " · ".join(links) + "\n\n"
         + f'<a href="https://github.com/{USER}?tab=repositories"><img src="{base}/top-repos.png{bust}" alt="Top repositories" width="100%" /></a>\n\n'
-        + (" · ".join(f"[{n}]({u})" for (n, _d, _l, _s, u) in repos) + "\n\n" if repos else "")
         + f'<a href="https://github.com/{USER}?tab=repositories"><img src="{base}/garden-beds.gif{bust}" alt="Garden beds: languages" width="100%" /></a>\n\n'
         + f'<img src="{base}/growing-season.gif{bust}" alt="Growing season: 26 weeks of contributions" width="100%" />\n')
     with open(README_PATH, "w", encoding="utf-8") as f:
@@ -498,6 +497,7 @@ def card_open(W, H, gid):
 
 def garden_beds(langs):
     W, H = 880, 286
+    BX, BW = 275, 495   # bar start / width (starts right of the longest name, e.g. "Jupyter Notebook")
     rnd = random.Random(1)
     p = [card_open(W, H, "a"), '<text class="t" x="35" y="62">✿ GARDEN BEDS</text>']
     for i, (name, pct) in enumerate(langs):
@@ -508,8 +508,8 @@ def garden_beds(langs):
         p.append(f'<rect x="35" y="{y-12}" width="24" height="24" rx="4" fill="{col}"/>')
         p.append(f'<text x="47" y="{y+5}" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="800" fill="{"#111" if dark else "#fff"}">{escape(ab)}</text>')
         p.append(f'<text class="b" x="68" y="{y+6}">{escape(name)}</text>')
-        p.append(f'<rect x="230" y="{y-9}" width="540" height="18" rx="9" fill="#3f5240"/>')
-        p.append(f'<rect x="230" y="{y-9}" width="{max(540*pct/100*(100/max(langs[0][1],1)),14):.0f}" height="18" rx="9" fill="{col}"/>')
+        p.append(f'<rect x="{BX}" y="{y-9}" width="{BW}" height="18" rx="9" fill="#3f5240"/>')
+        p.append(f'<rect x="{BX}" y="{y-9}" width="{max(BW*pct/100*(100/max(langs[0][1],1)),14):.0f}" height="18" rx="9" fill="{col}"/>')
         p.append(f'<text class="p" x="845" y="{y+5}" text-anchor="end">{pct}%</text>')
     p.append(grass(W, H, rnd) + '</g></svg>')
     return "\n".join(p)
